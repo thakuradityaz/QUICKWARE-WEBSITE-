@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickWear – Fashion in 2 Hours</title>
+  <meta name="description" content="QuickWear – India’s first 2‑hour quick‑commerce fashion platform for men, women, kids & accessories." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700;800&family=Poppins:wght@600;700&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    :root {
+      --qw-navy: #1a2a6c;
+      --qw-navy-dark: #152258;
+      --qw-navy-light: #1f3490;
+      --qw-urgency-red: #b21f1f;
+      --qw-urgency-red-dark: #8a1919;
+      --qw-urgency-red-light: #d42c2c;
+      --qw-gold: #fdbc2d;
+      --qw-success: #28a745;
+      --qw-warning: #ffc107;
+      --qw-gray-bg: #f8f9fa;
+      --qw-gray-card: #e9ecef;
+      --qw-gray-text: #6c757d;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--qw-gray-bg);
+      color: #111827;
+    }
+
+    .font-display {
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .font-accent {
+      font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .font-code {
+      font-family: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    }
+
+    /* Hero gradient background & floating shapes */
+    .hero-gradient {
+      background: radial-gradient(circle at top left, #1a2a6c 0, #152258 25%, #0b1025 50%, #000 100%);
+    }
+
+    .floating-shape {
+      position: absolute;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(253, 188, 45, 0.9), rgba(178, 31, 31, 0.85));
+      filter: blur(0.5px);
+      opacity: 0.12;
+      animation: float 16s ease-in-out infinite;
+    }
+
+    .floating-shape:nth-child(2) { animation-duration: 20s; animation-delay: -4s; }
+    .floating-shape:nth-child(3) { animation-duration: 24s; animation-delay: -8s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      25% { transform: translateY(-10px) translateX(10px) scale(1.02); }
+      50% { transform: translateY(5px) translateX(-8px) scale(1.03); }
+      75% { transform: translateY(-6px) translateX(4px) scale(1.01); }
+    }
+
+    /* Skeleton shimmer */
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      background: #e9ecef;
+    }
+
+    .skeleton::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+      animation: shimmer 1.4s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    /* Micro-interactions */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--qw-navy-light), var(--qw-navy));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--qw-navy), var(--qw-navy-dark));
+    }
+
+    .btn-urgent {
+      background: linear-gradient(135deg, var(--qw-urgency-red-light), var(--qw-urgency-red-dark));
+      color: white;
+    }
+
+    .btn-urgent:hover {
+      background: linear-gradient(135deg, var(--qw-urgency-red), var(--qw-urgency-red-dark));
+    }
+
+    .pulse-ring {
+      position: relative;
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid rgba(178, 31, 31, 0.4);
+      animation: pulse 1.5s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.8; transform: scale(0.95); }
+      70% { opacity: 0; transform: scale(1.15); }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+
+    .pulse-red-glow {
+      animation: pulse-red 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-red {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(210, 44, 44, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(210, 44, 44, 0); }
+    }
+
+    .animate-bounce-short {
+      animation: bounce-short 0.5s cubic-bezier(0.28, 0.84, 0.42, 1);
+    }
+
+    @keyframes bounce-short {
+      0% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-4px) scale(1.02); }
+      60% { transform: translateY(2px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .animate-shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-1px); }
+      20%, 80% { transform: translateX(2px); }
+      30%, 50%, 70% { transform: translateX(-4px); }
+      40%, 60% { transform: translateX(4px); }
+    }
+
+    .animate-scale-in {
+      animation: scale-in 0.25s ease-out forwards;
+    }
+
+    @keyframes scale-in {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .fade-up-enter {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .fade-up-enter.fade-up-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop-hidden {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop-visible {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .modal-panel-hidden {
+      transform: translateY(32px);
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .modal-panel-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Hover zoom image */
+    .hover-zoom img {
+      transition: transform 0.4s ease;
+    }
+
+    .hover-zoom:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Hide scrollbars for certain carousels */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Onboarding / Location Modal -->
+  <div id="onboarding-backdrop" class="fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm modal-backdrop-hidden">
+    <div id="onboarding-panel" class="w-full sm:max-w-xl bg-white rounded-t-2xl sm:rounded-2xl shadow-xl modal-panel-hidden">
+      <div class="px-6 pt-5 pb-4 border-b border-gray-100 flex items-start justify-between">
+        <div>
+          <p class="text-xs font-semibold tracking-widest text-[var(--qw-urgency-red)] uppercase">Welcome to QuickWear</p>
+          <h2 class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">Fashion at your doorstep in <span class="text-[var(--qw-urgency-red)]">120 minutes</span></h2>
+        </div>
+        <button id="onboarding-close" class="ml-3 text-gray-400 hover:text-gray-600" aria-label="Close onboarding">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+        </button>
+      </div>
+      <div class="px-6 py-4 space-y-4 max-h-[65vh] overflow-y-auto">
+        <!-- Step carousel bullets -->
+        <div class="flex items-center gap-2 text-xs text-gray-500">
+          <span class="inline-flex items-center gap-1">
+            <span id="ob-step-1" class="w-6 h-6 rounded-full flex items-center justify-center bg-[var(--qw-navy)] text-white font-semibold text-[10px]">1</span>
+            <span>Set location</span>
+          </span>
+          <span class="h-px w-6 bg-gray-200"></span>
+          <span class="inline-flex items-center gap-1">
+            <span id="ob-step-2" class="w-6 h-6 rounded-full flex items-center justify-center bg-gray-100 text-gray-500 font-semibold text-[10px]">2</span>
+            <span>See 2-hr promise</span>
+          </span>
+          <span class="h-px w-6 bg-gray-200"></span>
+          <span class="inline-flex items-center gap-1">
+            <span id="ob-step-3" class="w-6 h-6 rounded-full flex items-center justify-center bg-gray-100 text-gray-500 font-semibold text-[10px]">3</span>
+            <span>Start browsing</span>
+          </span>
+        </div>
+
+        <!-- Location detection -->
+        <section id="ob-slide-1" class="space-y-3">
+          <p class="text-sm text-gray-600">We use your location to show live inventory and accurate <span class="font-semibold">2‑hour delivery</span> slots.</p>
+          <div class="space-y-2">
+            <button id="btn-detect-location" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--qw-navy-light)] text-[var(--qw-navy)] text-sm font-medium hover:bg-[var(--qw-navy-light)] hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6.75 6.75 0 100-13.5 6.75 6.75 0 000 13.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v1.5m0 16.5v1.5m8.25-9.75h-1.5M5.25 12H3.75" />
+              </svg>
+              <span id="detect-location-label">Detect my location with GPS</span>
+            </button>
+            <p class="text-[11px] text-gray-500">We only use your location to improve delivery accuracy. You can change it anytime.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-3">
+            <div class="space-y-2">
+              <label for="ob-location-input" class="block text-xs font-medium text-gray-700">Or type your area / pincode</label>
+              <input id="ob-location-input" type="text" placeholder="e.g. Indiranagar, 560038" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--qw-navy-light)] focus:border-transparent" />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-medium text-gray-700">Serviceable cities (MVP)</label>
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-2 py-1 rounded-full bg-gray-100 text-gray-700">Bengaluru</span>
+                <span class="px-2 py-1 rounded-full bg-gray-100 text-gray-700">Mumbai</span>
+                <span class="px-2 py-1 rounded-full bg-gray-100 text-gray-700">Delhi NCR</span>
+                <span class="px-2 py-1 rounded-full bg-gray-100 text-gray-700">Hyderabad</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Promise explanation -->
+        <section id="ob-slide-2" class="space-y-3 hidden">
+          <p class="text-sm text-gray-700 font-medium">How we deliver in 120 minutes</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-600">
+            <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+              <p class="font-semibold mb-1">1. Hyper‑local sourcing</p>
+              <p>Inventory is synced every 30 seconds from your nearest partner stores.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+              <p class="font-semibold mb-1">2. Smart routing</p>
+              <p>AI routes orders to the closest store and optimizes for live traffic.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+              <p class="font-semibold mb-1">3. Real‑time tracking</p>
+              <p>Watch your order move with to‑the‑minute ETA and delivery milestones.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Permissions / preferences -->
+        <section id="ob-slide-3" class="space-y-3 hidden">
+          <p class="text-sm text-gray-700 font-medium">Personalize your QuickWear</p>
+          <div class="space-y-2 text-xs text-gray-600">
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input id="pref-notifications" type="checkbox" class="mt-0.5 w-3.5 h-3.5 text-[var(--qw-navy)] border-gray-300 rounded focus:ring-[var(--qw-navy-light)]" checked />
+              <span>Get delivery status updates via push notifications, WhatsApp & SMS.</span>
+            </label>
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input id="pref-personalization" type="checkbox" class="mt-0.5 w-3.5 h-3.5 text-[var(--qw-navy)] border-gray-300 rounded focus:ring-[var(--qw-navy-light)]" checked />
+              <span>Allow QuickWear to use your browsing history to improve size & style recommendations.</span>
+            </label>
+          </div>
+        </section>
+      </div>
+      <div class="px-6 pb-4 pt-2 flex items-center justify-between border-t border-gray-100 bg-gray-50/80">
+        <div class="flex items-center gap-1.5 text-[11px] text-gray-500">
+          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--qw-success)] text-white text-[9px] font-bold">✓</span>
+          <span>SSL secured • PCI‑DSS ready</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="onboarding-back" class="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 hover:bg-gray-100 hidden">Back</button>
+          <button id="onboarding-next" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-[var(--qw-navy)] hover:bg-[var(--qw-navy-dark)]">Next</button>
+          <button id="onboarding-start" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-[var(--qw-urgency-red)] hover:bg-[var(--qw-urgency-red-dark)] hidden">Start shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed z-50 bottom-4 inset-x-0 flex justify-center pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="pointer-events-auto max-w-sm w-full mx-4 sm:mx-0 bg-white border border-gray-200 shadow-lg rounded-xl px-4 py-3 flex items-center gap-3">
+      <div id="toast-icon" class="w-6 h-6 rounded-full flex items-center justify-center bg-[var(--qw-success)] text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.75a.75.75 0 111.08-1.04l3.894 4.112 7.48-9.817a.75.75 0 011.03-.132z" clip-rule="evenodd" /></svg>
+      </div>
+      <div>
+        <p id="toast-title" class="text-xs font-semibold text-gray-900">Added to cart</p>
+        <p id="toast-body" class="text-[11px] text-gray-600">We’ve synced your cart with 2‑hour delivery.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Left: Logo -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="nav-home" class="flex items-center gap-2 group">
+            <div class="w-9 h-9 rounded-xl bg-[var(--qw-navy)] flex items-center justify-center text-white font-accent text-sm font-extrabold tracking-tight">QW</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display text-sm sm:text-base font-semibold text-slate-900 whitespace-nowrap">QuickWear</span>
+                <span class="hidden sm:inline-flex items-center rounded-full border border-[var(--qw-gold)] bg-amber-50/60 px-2 py-0.5 text-[9px] font-semibold text-amber-800 tracking-wide uppercase">Fashion in 2 Hours</span>
+              </div>
+              <p class="hidden sm:block text-[10px] text-gray-500 leading-tight truncate">India’s 2‑hour quick‑commerce fashion platform </p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Center: Location + Search -->
+        <div class="flex-1 flex items-center justify-center gap-3 min-w-0">
+          <!-- Location selector -->
+          <button id="btn-open-location" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-gray-200 bg-gray-50 hover:bg-gray-100 text-[11px] text-gray-700 min-w-[150px] max-w-[220px]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-[var(--qw-urgency-red)]"><path fill-rule="evenodd" d="M10 2a5.5 5.5 0 00-5.5 5.5C4.5 11.364 10 18 10 18s5.5-6.636 5.5-10.5A5.5 5.5 0 0010 2zm0 3a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" clip-rule="evenodd" /></svg>
+            <span id="nav-location-label" class="truncate">Set delivery location</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3 text-gray-400"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.177l3.71-3.946a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+          </button>
+
+          <!-- Search bar -->
+          <div class="relative flex-1 max-w-xl min-w-0">
+            <form id="search-form" class="flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5 focus-within:border-[var(--qw-navy-light)] focus-within:ring-1 focus-within:ring-[var(--qw-navy-light)]">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-gray-400 flex-shrink-0"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 103.478 9.8l3.111 3.11a.75.75 0 001.06-1.06l-3.11-3.112A5.5 5.5 0 009 3.5zM5.5 9a3.5 3.5 0 117 0 3.5 3.5 0 01-7 0z" clip-rule="evenodd" /></svg>
+              <input id="search-input" type="search" placeholder="Search: blue party jeans, black dress, kids kurta…" class="flex-1 bg-transparent border-0 text-xs sm:text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none" />
+              <button id="btn-voice-search" type="button" class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--qw-navy)] hover:bg-white" title="Voice search (mock)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5"><path d="M10 2a2.5 2.5 0 00-2.5 2.5v5a2.5 2.5 0 105 0v-5A2.5 2.5 0 0010 2z" /><path d="M5.5 9.75a.75.75 0 00-1.5 0 6 6 0 005.25 5.966V18h-2a.75.75 0 000 1.5h5.5A.75.75 0 0013.75 18h-2v-2.284A6 6 0 0015 9.75a.75.75 0 00-1.5 0 4.5 4.5 0 11-9 0z" /></svg>
+              </button>
+              <button id="btn-visual-search" type="button" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--qw-navy)] hover:bg-white" title="Visual search (mock)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5"><path d="M4.75 3A1.75 1.75 0 003 4.75v10.5A1.75 1.75 0 004.75 17h10.5A1.75 1.75 0 0017 15.25V4.75A1.75 1.75 0 0015.25 3H4.75zM5 4.75A.75.75 0 015.75 4h8.5a.75.75 0 01.75.75v8.5a.75.75 0 01-.75.75h-8.5A.75.75 0 015 13.25v-8.5z" /><path d="M8 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM9.78 11.47a.75.75 0 011.06 0l1.69 1.69a.75.75 0 11-1.06 1.06l-1.69-1.69a.75.75 0 010-1.06z" /></svg>
+              </button>
+            </form>
+            <!-- Suggestions -->
+            <div id="search-suggestions" class="absolute left-0 right-0 mt-1 bg-white border border-gray-200 shadow-lg rounded-xl py-2 text-xs text-gray-700 hidden z-20">
+              <div class="px-3 pb-1 text-[10px] font-semibold text-gray-400 uppercase tracking-wide">Popular now</div>
+              <button type="button" class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-50">
+                <span>Blue ripped jeans for party</span><span class="text-[10px] text-gray-400">Men • Under 2 hrs</span>
+              </button>
+              <button type="button" class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-50">
+                <span>Black bodycon dress</span><span class="text-[10px] text-gray-400">Women • Wedding</span>
+              </button>
+              <button type="button" class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-50">
+                <span>Kids ethnic kurta set</span><span class="text-[10px] text-gray-400">Kids • Festive</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Account + Wishlist + Cart -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="btn-auth" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-gray-200 text-[11px] text-gray-700 hover:bg-gray-50">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-[var(--qw-navy)]"><path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v1a4 4 0 108 0V6a4 4 0 00-4-4zM4.5 9.75A2.75 2.75 0 017.25 7H8.1a4 4 0 003.8 0h.85a2.75 2.75 0 012.75 2.75v.61c0 .91-.497 1.748-1.29 2.18A11.95 11.95 0 0110 14.25c-1.645 0-3.21-.34-4.21-.96-.793-.432-1.29-1.27-1.29-2.18v-.61z" clip-rule="evenodd" /></svg>
+            <span class="font-medium">Login / Signup</span>
+          </button>
+          <button id="btn-wishlist" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full text-[var(--qw-navy)] hover:bg-gray-100" title="Wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M3.172 5.172a4 4 0 015.657 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" /></svg>
+            <span id="wishlist-count" class="absolute -top-1 -right-0.5 min-w-[14px] h-[14px] px-0.5 rounded-full bg-[var(--qw-urgency-red)] text-white text-[9px] leading-[14px] text-center">3</span>
+          </button>
+          <div class="relative">
+            <button id="btn-cart" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--qw-navy)] text-white hover:bg-[var(--qw-navy-dark)]">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M3 3.75A.75.75 0 013.75 3H5a.75.75 0 01.728.568L5.89 4.5H16.25a.75.75 0 01.72.957l-1.8 6a.75.75 0 01-.72.543H7.2l-.24.9a.75.75 0 01-.727.55H4.25a.75.75 0 010-1.5h1.518l1.44-5.4-1.02-3.825A.75.75 0 005 3.75H3.75A.75.75 0 013 3.75z" /><path d="M8 16a1 1 0 11-2 0 1 1 0 012 0zm7 1a1 1 0 100-2 1 1 0 000 2z" /></svg>
+              <span id="cart-count" class="absolute -top-1 -right-0.5 min-w-[16px] h-[16px] px-0.5 rounded-full bg-[var(--qw-gold)] text-[10px] font-semibold text-[var(--qw-navy)] leading-[16px] text-center">1</span>
+            </button>
+            <!-- Cart preview -->
+            <div id="cart-preview" class="hidden absolute right-0 mt-2 w-64 bg-white border border-gray-200 shadow-xl rounded-xl text-xs text-gray-700 z-20">
+              <div class="px-3 pt-2 pb-1 border-b border-gray-100 flex items-center justify-between">
+                <p class="font-semibold text-[11px]">Cart (mock)</p>
+                <span class="text-[10px] text-gray-400">2‑hour delivery active</span>
+              </div>
+              <div class="max-h-48 overflow-y-auto divide-y divide-gray-100">
+                <div class="flex items-center gap-2 px-3 py-2">
+                  <div class="w-10 h-10 rounded-lg bg-gray-100"></div>
+                  <div class="flex-1 min-w-0">
+                    <p class="truncate">Slim Fit Blue Jeans</p>
+                    <p class="text-[10px] text-gray-500">Size 32 • ETA 1h 20m</p>
+                  </div>
+                  <p class="text-[11px] font-semibold">₹1,299</p>
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2">
+                  <div class="w-10 h-10 rounded-lg bg-gray-100"></div>
+                  <div class="flex-1 min-w-0">
+                    <p class="truncate">Black Bodycon Dress</p>
+                    <p class="text-[10px] text-gray-500">Size M • ETA 1h 35m</p>
+                  </div>
+                  <p class="text-[11px] font-semibold">₹1,799</p>
+                </div>
+              </div>
+              <div class="px-3 py-2 border-t border-gray-100 flex items-center justify-between bg-gray-50">
+                <p class="text-[10px] text-gray-500">Total</p>
+                <p class="text-[11px] font-semibold">₹3,098</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="section-home" class="relative hero-gradient text-white overflow-hidden">
+      <!-- Floating shapes -->
+      <div class="floating-shape w-40 h-40 -top-10 -left-10"></div>
+      <div class="floating-shape w-36 h-36 top-10 right-10"></div>
+      <div class="floating-shape w-52 h-52 bottom-0 left-1/2"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 relative z-10">
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 lg:gap-10 items-center">
+          <!-- Left: messaging & CTAs -->
+          <div class="space-y-5 lg:space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-2 py-1 text-[10px] sm:text-[11px] tracking-wide uppercase">
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--qw-gold)] text-[var(--qw-navy)] font-extrabold text-[9px]">★</span>
+              <span class="font-medium">4.8★ rated • 10,000+ outfits delivered • 15+ cities</span>
+            </div>
+            <div>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.9rem] leading-tight font-bold">
+                Fashion emergencies <span class="text-[var(--qw-gold)]">solved</span> in <span class="font-accent">120 minutes <hr>Idea by Prashant and Developed by Aditya Thakur</span>
+              </h1>
+              <p class="mt-3 text-sm sm:text-base text-gray-200 max-w-xl">
+                Get jeans, shirts, dresses & more delivered faster than pizza. No weekend mall rush, no trial‑room queues — just instant style.
+              </p>
+            </div>
+
+            <!-- Location + CTA -->
+            <div class="space-y-3">
+              <label class="block text-[11px] font-medium text-gray-200">Where should we deliver within 2 hours?</label>
+              <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                <div class="relative flex-1 min-w-0">
+                  <input id="hero-location-input" type="text" placeholder="Enter area, society or pincode" class="w-full rounded-full border border-white/20 bg-black/15 px-3.5 py-2.5 text-xs sm:text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--qw-gold)]" />
+                  <div id="hero-location-suggestions" class="absolute left-0 right-0 mt-1 bg-white text-gray-800 rounded-xl shadow-lg text-xs hidden">
+                    <button type="button" class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-50">
+                      <span>Indiranagar, Bengaluru</span><span class="text-[10px] text-gray-400">ETA 75–90 mins</span>
+                    </button>
+                    <button type="button" class="w-full flex items-center justify-between px-3 py-1.5 hover:bg-gray-50">
+                      <span>Bandra West, Mumbai</span><span class="text-[10px] text-gray-400">ETA 70–85 mins</span>
+                    </button>
+                  </div>
+                </div>
+                <button id="btn-check-delivery" class="btn-urgent pulse-ring flex-1 sm:flex-none sm:w-52 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-lg shadow-[rgba(0,0,0,0.25)]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-white"><path d="M3.5 3.75A.75.75 0 014.25 3h4A.75.75 0 019 3.75v1.5A.75.75 0 018.25 6h-3.5A.75.75 0 014 5.25v-1.5zM3.5 9.75A.75.75 0 014.25 9h4A.75.75 0 019 9.75v1.5A.75.75 0 018.25 12h-3.5A.75.75 0 014 11.25v-1.5zM3.5 15.75A.75.75 0 014.25 15h4a.75.75 0 01.75.75v1.5A.75.75 0 018.25 18h-3.5A.75.75 0 014 17.25v-1.5zM11 4a.75.75 0 01.75-.75h4.5a.75.75 0 010 1.5h-4.5A.75.75 0 0111 4zM11 10a.75.75 0 01.75-.75h4.5a.75.75 0 010 1.5h-4.5A.75.75 0 0111 10zM11 16a.75.75 0 01.75-.75h4.5a.75.75 0 010 1.5h-4.5A.75.75 0 0111 16z" /></svg>
+                  <span>Check 2‑hour delivery</span>
+                </button>
+              </div>
+              <p id="hero-delivery-message" class="text-[11px] text-emerald-200 hidden mt-1"></p>
+            </div>
+
+            <!-- Secondary CTA + badges -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+              <button id="btn-scroll-app" class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-white/20 bg-white/10 text-xs sm:text-sm font-medium hover:bg-white/20">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white text-[var(--qw-navy)] font-accent text-[11px] font-extrabold">₹100</span>
+                <span>Download app & get instant ₹100 off</span>
+              </button>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-gray-200">
+                <span class="inline-flex items-center gap-1">
+                  <span class="text-[var(--qw-gold)]">★</span>
+                  <span>4.8 / 5 from 25,000+ ratings</span>
+                </span>
+                <span class="w-px h-3 bg-white/30 hidden sm:inline-block"></span>
+                <span>10,000+ emergency outfits delivered</span>
+                <span class="w-px h-3 bg-white/30 hidden sm:inline-block"></span>
+                <span>15+ Tier 1 & 2 cities</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live delivery / timers -->
+          <div class="space-y-3 lg:space-y-4">
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wide text-emerald-200 font-semibold">Live delivery dashboard</p>
+                  <p class="mt-1 font-accent text-2xl font-bold"><span id="live-orders-count">32</span> orders on the move</p>
+                  <p class="mt-1 text-[11px] text-gray-100">Across Indiranagar, Bandra, Koramangala & more in the last 15 minutes.</p>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                  <div class="inline-flex items-center gap-1.5 rounded-full bg-black/30 border border-white/20 px-2 py-1 text-[10px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>On‑time delivery score</span>
+                    <span class="font-semibold">98.3%</span>
+                  </div>
+                  <div class="flex items-center gap-1 text-[10px] text-gray-100">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-gold)]"></span>
+                    <span>Avg. delivery: <span class="font-semibold">76 minutes</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-3 items-stretch">
+                <!-- Map mock -->
+                <div class="relative rounded-xl bg-gradient-to-br from-emerald-500/60 via-sky-500/60 to-violet-500/70 overflow-hidden text-[10px]">
+                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_10%_20%,rgba(255,255,255,0.35),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(255,255,255,0.2),transparent_55%)]"></div>
+                  <div class="relative p-3 space-y-1">
+                    <div class="flex items-center justify-between">
+                      <p class="font-semibold">Bengaluru live map</p>
+                      <span class="rounded-full bg-black/20 px-2 py-0.5 text-[9px]">15 active riders</span>
+                    </div>
+                    <div class="mt-1 flex items-center gap-1 text-[9px]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white"></span><span>Koramangala</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-yellow-200"></span><span>Whitefield</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-200"></span><span>Indiranagar</span>
+                    </div>
+                    <div class="mt-2 h-16 rounded-lg border border-white/20 bg-black/10 flex items-center justify-center text-[9px] text-white/80">
+                      Live delivery heat‑map (UI only)
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Timer card -->
+                <div class="rounded-xl bg-black/35 border border-white/15 p-3 flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-[11px] font-medium text-gray-100">Earliest guaranteed slot</p>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[9px]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-urgency-red-light)] animate-pulse"></span>
+                      <span>2‑Hour Promise</span>
+                    </span>
+                  </div>
+                  <div class="mt-2 flex items-center gap-3">
+                    <div id="hero-timer" class="flex items-baseline gap-1.5 text-center">
+                      <div class="px-1.5 py-1 rounded-md bg-black/40 border border-white/10 min-w-[38px]">
+                        <p class="font-accent text-lg leading-none" id="timer-mm">119</p>
+                        <p class="text-[9px] text-gray-300 mt-0.5">mins</p>
+                      </div>
+                      <div class="px-1.5 py-1 rounded-md bg-black/40 border border-white/10 min-w-[38px]">
+                        <p class="font-accent text-lg leading-none" id="timer-ss">45</p>
+                        <p class="text-[9px] text-gray-300 mt-0.5">secs</p>
+                      </div>
+                    </div>
+                    <div class="flex-1 text-[10px] text-gray-100">
+                      <p>Order now to get <span class="font-semibold">tonight’s outfit</span> delivered before you finish getting ready.</p>
+                    </div>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <p class="text-[9px] text-emerald-200">Backed by live inventory from 20+ partner stores.</p>
+                    <button id="btn-open-cart-flow" class="text-[10px] font-semibold text-[var(--qw-gold)] underline-offset-2 hover:underline">View checkout flow</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer carousel -->
+            <div class="bg-black/35 border border-white/15 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 text-[11px]">
+              <div class="flex -space-x-1">
+                <div class="w-7 h-7 rounded-full border border-white/30 bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/7671166/pexels-photo-7671166.jpeg?auto=compress&cs=tinysrgb&w=100');"></div>
+                <div class="w-7 h-7 rounded-full border border-white/30 bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/7671165/pexels-photo-7671165.jpeg?auto=compress&cs=tinysrgb&w=100');"></div>
+                <div class="w-7 h-7 rounded-full border border-white/30 bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/7671164/pexels-photo-7671164.jpeg?auto=compress&cs=tinysrgb&w=100');"></div>
+                <div class="w-7 h-7 rounded-full border border-white/30 bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/7671167/pexels-photo-7671167.jpeg?auto=compress&cs=tinysrgb&w=100');"></div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p id="testimonial-text" class="truncate">“Got my wedding sangeet outfit in 90 minutes. No traffic, no trial rooms.”</p>
+                <p id="testimonial-meta" class="text-[9px] text-gray-300 mt-0.5">Ananya • Bengaluru • Wedding emergency</p>
+              </div>
+              <div class="flex items-center gap-1 self-start sm:self-auto">
+                <button id="testimonial-prev" class="w-5 h-5 rounded-full border border-white/30 text-[9px] flex items-center justify-center hover:bg-white/10" aria-label="Previous testimonial">‹</button>
+                <button id="testimonial-next" class="w-5 h-5 rounded-full border border-white/30 text-[9px] flex items-center justify-center hover:bg-white/10" aria-label="Next testimonial">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery timer showcase strip -->
+    <section class="bg-white border-b border-gray-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs">
+        <div class="flex items-center gap-2 text-gray-700">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--qw-urgency-red-light)] text-white text-[10px] font-bold">⏱</span>
+          <span><span id="strip-live-orders" class="font-accent font-bold">32</span> orders being delivered <span class="font-semibold">right now</span> in your city.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex items-center gap-1 text-gray-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-success)]"></span>
+            <span>On‑time: <span class="font-semibold">98.3%</span></span>
+          </div>
+          <div class="inline-flex items-center gap-1 text-gray-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-warning)]"></span>
+            <span>Fastest today: <span class="font-semibold">42 mins</span></span>
+          </div>
+          <button id="btn-scroll-live" class="inline-flex items-center gap-1 text-[var(--qw-navy)] font-semibold hover:underline">
+            View live delivery board
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3"><path fill-rule="evenodd" d="M3.75 10a.75.75 0 01.75-.75h8.69L10.22 6.28a.75.75 0 011.06-1.06l4.5 4.5a.75.75 0 010 1.06l-4.5 4.5a.75.75 0 11-1.06-1.06l2.97-2.97H4.5A.75.75 0 013.75 10z" clip-rule="evenodd" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 1: How it works -->
+    <section id="section-how" class="bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-urgency-red)] font-semibold">How QuickWear works</p>
+            <h2 class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">From scroll to doorstep in under 120 minutes</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-600 max-w-sm">Our quick‑commerce engine compresses a 3‑hour mall run into a <span class="font-medium">3‑minute digital flow</span>.</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 lg:gap-5">
+          <div class="fade-up-enter p-4 rounded-2xl border border-gray-100 bg-gray-50">
+            <div class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--qw-navy)] text-white text-xs font-bold mb-2">1</div>
+            <h3 class="font-display text-sm font-semibold text-slate-900 mb-1.5">Browse & select (30 seconds)</h3>
+            <p class="text-xs text-gray-600 mb-2">Filter by occasion, size, fabric & delivery time. See only what’s actually available near you.</p>
+            <ul class="text-[11px] text-gray-500 space-y-0.5 list-disc list-inside">
+              <li>25+ smart filters</li>
+              <li>Size intelligence based on your profile</li>
+              <li>Live stock levels from nearby stores</li>
+            </ul>
+          </div>
+          <div class="fade-up-enter p-4 rounded-2xl border border-gray-100 bg-gray-50">
+            <div class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--qw-navy)] text-white text-xs font-bold mb-2">2</div>
+            <h3 class="font-display text-sm font-semibold text-slate-900 mb-1.5">Fast checkout (60 seconds)</h3>
+            <p class="text-xs text-gray-600 mb-2">One‑tap address selection, traffic‑aware slots and instant UPI / wallet payments.</p>
+            <ul class="text-[11px] text-gray-500 space-y-0.5 list-disc list-inside">
+              <li>Smart address suggestions</li>
+              <li>2‑hour, 4‑hour & same‑day options</li>
+              <li>UPI, cards, COD, QuickWear Wallet</li>
+            </ul>
+          </div>
+          <div class="fade-up-enter p-4 rounded-2xl border border-gray-100 bg-gray-50">
+            <div class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--qw-navy)] text-white text-xs font-bold mb-2">3</div>
+            <h3 class="font-display text-sm font-semibold text-slate-900 mb-1.5">Track delivery (real‑time)</h3>
+            <p class="text-xs text-gray-600 mb-2">Watch every milestone — from store pickup to doorstep photo confirmation.</p>
+            <ul class="text-[11px] text-gray-500 space-y-0.5 list-disc list-inside">
+              <li>Live GPS tracking</li>
+              <li>ETA with traffic updates</li>
+              <li>Photo proof & ratings</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 2: Category showcase & product cards -->
+    <section id="section-categories" class="bg-gray-50 border-y border-gray-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-navy)] font-semibold">Instant wardrobe</p>
+            <h2 class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">Men, women, kids & emergency looks</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">All</button>
+            <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">2‑hour only</button>
+            <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Wedding</button>
+            <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Interview</button>
+          </div>
+        </div>
+
+        <!-- Category pills -->
+        <div class="flex flex-wrap gap-2 sm:gap-3 mb-5 text-xs">
+          <button data-category="men" class="category-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--qw-navy)] text-white font-medium">Men’s Essentials</button>
+          <button data-category="women" class="category-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 font-medium">Women’s Favorites</button>
+          <button data-category="kids" class="category-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 font-medium">Kids Collection</button>
+          <button data-category="emergency" class="category-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-[var(--qw-urgency-red-light)] text-[var(--qw-urgency-red-dark)] font-medium">Emergency: Wedding • Interview • Party</button>
+        </div>
+
+        <!-- Subcategory & filters -->
+        <div class="flex flex-col lg:flex-row gap-5">
+          <!-- Left: featured category card -->
+          <div class="w-full lg:w-1/3">
+            <div id="category-highlight" class="relative overflow-hidden rounded-2xl bg-[var(--qw-navy)] text-white p-4 sm:p-5 h-full flex flex-col justify-between">
+              <div>
+                <p id="category-highlight-label" class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-gold)] mb-1">Men • Tonight’s essentials</p>
+                <h3 id="category-highlight-title" class="font-display text-lg font-semibold mb-1.5">Last‑minute jeans & shirts</h3>
+                <p id="category-highlight-desc" class="text-xs text-gray-200">Perfect fits for office, date nights & house parties — delivered before your Uber arrives.</p>
+              </div>
+              <ul id="category-highlight-list" class="mt-3 text-[11px] text-gray-100 space-y-0.5 list-disc list-inside">
+                <li>Slim & relaxed fit jeans (sizes 28‑40)</li>
+                <li>Non‑iron shirts & breathable tees</li>
+                <li>2‑hour delivery promise in pilot areas</li>
+              </ul>
+              <div class="mt-3 flex items-center justify-between text-[10px] text-gray-200">
+                <span>Starting at <span class="font-semibold">₹799</span></span>
+                <span>Powered by 15+ local partner stores</span>
+              </div>
+              <div class="absolute -right-10 -bottom-6 w-32 h-32 rounded-full bg-gradient-to-tr from-[var(--qw-gold)]/70 to-white/60 opacity-30"></div>
+            </div>
+          </div>
+
+          <!-- Right: product grid with skeleton loader -->
+          <div class="flex-1 min-w-0 space-y-3">
+            <!-- Filters row -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="text-gray-500 mr-1">Quick filters:</span>
+              <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Under 90 mins</button>
+              <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Under ₹1,299</button>
+              <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Eco‑friendly</button>
+              <button class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700">Most popular near you</button>
+            </div>
+
+            <!-- Skeleton state -->
+            <div id="product-skeletons" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              <div class="rounded-2xl border border-gray-200 bg-white p-3 space-y-3">
+                <div class="skeleton w-full aspect-[3/4] rounded-xl"></div>
+                <div class="space-y-1">
+                  <div class="skeleton h-3 w-3/4 rounded"></div>
+                  <div class="skeleton h-3 w-1/2 rounded"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="skeleton h-3 w-16 rounded"></div>
+                  <div class="skeleton h-7 w-16 rounded-full"></div>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-gray-200 bg-white p-3 space-y-3">
+                <div class="skeleton w-full aspect-[3/4] rounded-xl"></div>
+                <div class="space-y-1">
+                  <div class="skeleton h-3 w-2/3 rounded"></div>
+                  <div class="skeleton h-3 w-1/2 rounded"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="skeleton h-3 w-16 rounded"></div>
+                  <div class="skeleton h-7 w-16 rounded-full"></div>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-gray-200 bg-white p-3 space-y-3 hidden lg:block">
+                <div class="skeleton w-full aspect-[3/4] rounded-xl"></div>
+                <div class="space-y-1">
+                  <div class="skeleton h-3 w-3/4 rounded"></div>
+                  <div class="skeleton h-3 w-1/3 rounded"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="skeleton h-3 w-16 rounded"></div>
+                  <div class="skeleton h-7 w-16 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product grid (hidden initially, shown after skeleton timeout) -->
+            <div id="product-grid" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              <!-- Example product card -->
+              <article class="product-card rounded-2xl border border-gray-200 bg-white p-3 flex flex-col gap-2 hover:shadow-md transition hover:-translate-y-0.5">
+                <div class="relative hover-zoom cursor-pointer" data-product-id="QW-M-001">
+                  <div class="w-full aspect-[3/4] rounded-xl bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/6347533/pexels-photo-6347533.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                  <div class="absolute top-2 left-2 flex flex-col gap-1 text-[10px]">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-black/70 text-white px-1.5 py-0.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>ETA 70–85 mins</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-[var(--qw-gold)] text-[var(--qw-navy)] px-1.5 py-0.5 font-semibold">15% OFF</span>
+                  </div>
+                  <button class="absolute top-2 right-2 inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/65 text-white" aria-label="Add to wishlist">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5"><path d="M3.172 5.172a4 4 0 015.657 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" /></svg>
+                  </button>
+                </div>
+                <div class="flex-1 flex flex-col gap-1 text-xs text-gray-700">
+                  <p class="font-medium truncate">Slim Fit Blue Jeans</p>
+                  <p class="text-[11px] text-gray-500 truncate">Men • Jeans • Stretch denim</p>
+                  <div class="flex items-center justify-between mt-1">
+                    <div class="flex items-baseline gap-1">
+                      <span class="font-semibold text-sm">₹1,299</span>
+                      <span class="text-[11px] text-gray-400 line-through">₹1,599</span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-[10px] text-[var(--qw-success)]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-success)]"></span>
+                      <span>In stock near you</span>
+                    </span>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between">
+                    <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                      <span>Sizes:</span>
+                      <div class="flex items-center gap-0.5">
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">30</span>
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">32</span>
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">34</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-0.5 text-[10px] text-gray-500">
+                      <span class="inline-flex items-center gap-0.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3 text-yellow-400"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                        <span>4.6</span>
+                      </span>
+                      <span class="text-[9px] text-gray-400">(320)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-1 flex items-center justify-between gap-2">
+                  <button class="btn-primary text-xs px-3 py-1.5 rounded-full font-medium add-to-cart" data-product-name="Slim Fit Blue Jeans">
+                    Add to cart
+                  </button>
+                  <button class="text-[11px] text-[var(--qw-navy)] font-semibold underline-offset-2 hover:underline quick-view" data-product-id="QW-M-001">Quick view</button>
+                </div>
+              </article>
+
+              <!-- Another product card -->
+              <article class="product-card rounded-2xl border border-gray-200 bg-white p-3 flex flex-col gap-2 hover:shadow-md transition hover:-translate-y-0.5">
+                <div class="relative hover-zoom cursor-pointer" data-product-id="QW-W-101">
+                  <div class="w-full aspect-[3/4] rounded-xl bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/6311657/pexels-photo-6311657.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                  <div class="absolute top-2 left-2 flex flex-col gap-1 text-[10px]">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-black/70 text-white px-1.5 py-0.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>ETA 80–95 mins</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-1.5 py-0.5 font-semibold">Best seller</span>
+                  </div>
+                  <button class="absolute top-2 right-2 inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/65 text-white" aria-label="Add to wishlist">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5"><path d="M3.172 5.172a4 4 0 015.657 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" /></svg>
+                  </button>
+                </div>
+                <div class="flex-1 flex flex-col gap-1 text-xs text-gray-700">
+                  <p class="font-medium truncate">Black Bodycon Dress</p>
+                  <p class="text-[11px] text-gray-500 truncate">Women • Dresses • Party</p>
+                  <div class="flex items-center justify-between mt-1">
+                    <div class="flex items-baseline gap-1">
+                      <span class="font-semibold text-sm">₹1,899</span>
+                      <span class="text-[11px] text-gray-400 line-through">₹2,299</span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-[10px] text-[var(--qw-warning)]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-warning)]"></span>
+                      <span>Only 4 left</span>
+                    </span>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between">
+                    <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                      <span>Sizes:</span>
+                      <div class="flex items-center gap-0.5">
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">S</span>
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">M</span>
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">L</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-0.5 text-[10px] text-gray-500">
+                      <span class="inline-flex items-center gap-0.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3 text-yellow-400"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                        <span>4.9</span>
+                      </span>
+                      <span class="text-[9px] text-gray-400">(512)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-1 flex items-center justify-between gap-2">
+                  <button class="btn-primary text-xs px-3 py-1.5 rounded-full font-medium add-to-cart" data-product-name="Black Bodycon Dress">
+                    Add to cart
+                  </button>
+                  <button class="text-[11px] text-[var(--qw-navy)] font-semibold underline-offset-2 hover:underline quick-view" data-product-id="QW-W-101">Quick view</button>
+                </div>
+              </article>
+
+              <!-- Kids product card -->
+              <article class="product-card rounded-2xl border border-gray-200 bg-white p-3 flex flex-col gap-2 hover:shadow-md transition hover:-translate-y-0.5">
+                <div class="relative hover-zoom cursor-pointer" data-product-id="QW-K-210">
+                  <div class="w-full aspect-[3/4] rounded-xl bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/3661556/pexels-photo-3661556.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                  <div class="absolute top-2 left-2 flex flex-col gap-1 text-[10px]">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-black/70 text-white px-1.5 py-0.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>ETA 60–75 mins</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-sky-100 text-sky-800 px-1.5 py-0.5 font-semibold">School ready</span>
+                  </div>
+                  <button class="absolute top-2 right-2 inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/65 text-white" aria-label="Add to wishlist">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5"><path d="M3.172 5.172a4 4 0 015.657 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" /></svg>
+                  </button>
+                </div>
+                <div class="flex-1 flex flex-col gap-1 text-xs text-gray-700">
+                  <p class="font-medium truncate">Boys’ White Shirt + Navy Trousers Set</p>
+                  <p class="text-[11px] text-gray-500 truncate">Kids • 6–12 yrs • School & events</p>
+                  <div class="flex items-center justify-between mt-1">
+                    <div class="flex items-baseline gap-1">
+                      <span class="font-semibold text-sm">₹1,099</span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-[10px] text-[var(--qw-success)]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-success)]"></span>
+                      <span>2‑hour slot available</span>
+                    </span>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between">
+                    <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                      <span>Age:</span>
+                      <div class="flex items-center gap-0.5">
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">6‑8</span>
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">8‑10</span>
+                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center">10‑12</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-0.5 text-[10px] text-gray-500">
+                      <span class="inline-flex items-center gap-0.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3 text-yellow-400"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                        <span>4.7</span>
+                      </span>
+                      <span class="text-[9px] text-gray-400">(210)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-1 flex items-center justify-between gap-2">
+                  <button class="btn-primary text-xs px-3 py-1.5 rounded-full font-medium add-to-cart" data-product-name="Boys’ White Shirt + Navy Trousers Set">
+                    Add to cart
+                  </button>
+                  <button class="text-[11px] text-[var(--qw-navy)] font-semibold underline-offset-2 hover:underline quick-view" data-product-id="QW-K-210">Quick view</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 3: Live Delivery Dashboard -->
+    <section id="section-live" class="bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-navy)] font-semibold">Live delivery dashboard</p>
+            <h2 class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">Track every outfit from store to doorstep</h2>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-gray-600">
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Real‑time mock UI</span>
+            </span>
+            <span>Backend integration ready for Dunzo, Shadowfax & in‑house fleets.</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-5 lg:gap-6 items-start">
+          <!-- Map & riders -->
+          <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <p class="text-xs font-medium text-slate-900">Live orders map (sample)</p>
+                <p class="text-[11px] text-gray-500">Tier 1 & 2 pilot zones • 2‑hour slots highlighted</p>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] text-gray-600">
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-urgency-red)]"></span>
+                  <span>2‑hr orders</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-success)]"></span>
+                  <span>On‑time</span>
+                </span>
+              </div>
+            </div>
+            <div class="h-56 sm:h-64 rounded-xl bg-gradient-to-br from-sky-100 via-emerald-50 to-slate-100 border border-gray-100 flex items-center justify-center text-[11px] text-gray-500">
+              Live delivery heat‑map, fleet routes & ETAs will render here.
+            </div>
+            <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-gray-700">
+              <div class="p-2 rounded-lg bg-white border border-gray-100 flex flex-col gap-0.5">
+                <span class="text-gray-500">Active riders</span>
+                <span class="font-accent text-lg leading-none">54</span>
+                <span class="text-[10px] text-emerald-600">+12 vs last hour</span>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-gray-100 flex flex-col gap-0.5">
+                <span class="text-gray-500">Orders in transit</span>
+                <span class="font-accent text-lg leading-none">89</span>
+                <span class="text-[10px] text-gray-500">32 in your area</span>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-gray-100 flex flex-col gap-0.5">
+                <span class="text-gray-500">Median ETA</span>
+                <span class="font-accent text-lg leading-none">74m</span>
+                <span class="text-[10px] text-gray-500">Target: &lt; 90 mins</span>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-gray-100 flex flex-col gap-0.5">
+                <span class="text-gray-500">On‑time score</span>
+                <span class="font-accent text-lg leading-none">98.3%</span>
+                <span class="text-[10px] text-emerald-600">SLA breach &lt; 1.7%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonials feed & leaderboard -->
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <p class="text-xs font-medium text-slate-900">Real‑time customer testimonials</p>
+                <span class="text-[10px] text-gray-500">Auto‑refreshing feed (mock)</span>
+              </div>
+              <div id="live-testimonials" class="space-y-2 text-[11px] text-gray-700">
+                <div class="flex items-start gap-2">
+                  <div class="w-7 h-7 rounded-full bg-gray-200"></div>
+                  <div>
+                    <p class="font-medium">“Saved my interview”</p>
+                    <p class="text-gray-600">Ordered a white shirt & tie at 7:10 AM, reached by 8:05 AM. Couldn’t have made it to the mall.</p>
+                    <p class="text-[10px] text-gray-400 mt-0.5">Rohit • Bengaluru • Interview emergency</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <p class="text-xs font-medium text-slate-900">Delivery speed leaderboard</p>
+                <span class="text-[10px] text-gray-500">Today • Mock data</span>
+              </div>
+              <div class="space-y-1 text-[11px] text-gray-700">
+                <div class="flex items-center justify-between py-1">
+                  <span>Koramangala, BLR</span>
+                  <span class="font-accent font-bold">61 mins</span>
+                </div>
+                <div class="flex items-center justify-between py-1">
+                  <span>Bandra West, MUM</span>
+                  <span class="font-accent font-bold">64 mins</span>
+                </div>
+                <div class="flex items-center justify-between py-1">
+                  <span>Indiranagar, BLR</span>
+                  <span class="font-accent font-bold">68 mins</span>
+                </div>
+                <div class="flex items-center justify-between py-1">
+                  <span>Gachibowli, HYD</span>
+                  <span class="font-accent font-bold">73 mins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 4 & 5: Brands & Social proof -->
+    <section id="section-brands" class="bg-gray-50 border-y border-gray-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.1fr)] gap-8">
+          <!-- Brand ecosystem -->
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-navy)] font-semibold">Partner ecosystem</p>
+              <h2 class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">Premium brands + local heroes</h2>
+            </div>
+            <div class="rounded-2xl border border-gray-100 bg-white p-4 sm:p-5 space-y-3">
+              <p class="text-xs text-gray-600">QuickWear aggregates inventory from <span class="font-semibold">national brands</span> and trusted <span class="font-semibold">neighbourhood boutiques</span> to give you the widest 2‑hour wardrobe in your city.</p>
+              <div class="flex items-center justify-between gap-3 overflow-x-auto no-scrollbar py-1">
+                <div class="h-9 w-20 rounded bg-gray-50 border border-gray-100 flex items-center justify-center text-[10px] text-gray-500">Brand A</div>
+                <div class="h-9 w-20 rounded bg-gray-50 border border-gray-100 flex items-center justify-center text-[10px] text-gray-500">Brand B</div>
+                <div class="h-9 w-20 rounded bg-gray-50 border border-gray-100 flex items-center justify-center text-[10px] text-gray-500">Local Fit</div>
+                <div class="h-9 w-20 rounded bg-gray-50 border border-gray-100 flex items-center justify-center text-[10px] text-gray-500">Denim Co.</div>
+                <div class="h-9 w-20 rounded bg-gray-50 border border-gray-100 flex items-center justify-center text-[10px] text-gray-500">Festive X</div>
+              </div>
+              <ul class="text-[11px] text-gray-600 list-disc list-inside space-y-1">
+                <li>Cloud‑based vendor portal with real‑time stock sync</li>
+                <li>Performance analytics for every partner store</li>
+                <li>Centralized promotions & discount engine</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Social proof matrix -->
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-urgency-red)] font-semibold">Social proof</p>
+              <h2 class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">Loved by early adopters & the press</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-gray-100 bg-white p-4 flex flex-col gap-2">
+                <div class="relative rounded-xl bg-gray-900 text-white h-24 flex items-center justify-center text-[11px]">
+                  Customer video testimonials (UI only)
+                  <button class="absolute inset-0 flex items-center justify-center" aria-label="Play testimonial sample">
+                    <span class="w-9 h-9 rounded-full bg-white/90 text-gray-900 flex items-center justify-center">▶</span>
+                  </button>
+                </div>
+                <p class="text-xs text-gray-700">90‑second stories of wedding rescues, office emergencies & last‑minute parties.</p>
+              </div>
+              <div class="rounded-2xl border border-gray-100 bg-white p-4 flex flex-col gap-2">
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="h-12 rounded-lg bg-gray-50"></div>
+                  <div class="h-12 rounded-lg bg-gray-50"></div>
+                  <div class="h-12 rounded-lg bg-gray-50"></div>
+                  <div class="h-12 rounded-lg bg-gray-50"></div>
+                  <div class="h-12 rounded-lg bg-gray-50"></div>
+                  <div class="h-12 rounded-lg bg-gray-50"></div>
+                </div>
+                <p class="text-xs text-gray-700">User‑generated looks from Instagram & WhatsApp communities.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-gray-100 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-gray-700">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 text-white text-xs font-bold">PR</span>
+                <div>
+                  <p class="font-medium">Featured in leading startup & fashion media</p>
+                  <p class="text-gray-500">“QuickWear is building the <span class="font-semibold">Dunzo of fashion</span> for India’s Tier 1 & 2 cities.”</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="h-6 w-16 rounded bg-gray-50 border border-gray-100"></div>
+                <div class="h-6 w-16 rounded bg-gray-50 border border-gray-100"></div>
+                <div class="h-6 w-16 rounded bg-gray-50 border border-gray-100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 6: Mobile App conversion -->
+    <section id="section-app" class="bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 items-center">
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-navy)] font-semibold">Mobile‑first experience</p>
+              <h2 class="mt-1 font-display text-xl sm:text-2xl font-semibold text-slate-900">QuickWear app: the fastest way to shop</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-600">Install our progressive web app for instant access, offline browsing and push notifications. Experience <span class="font-semibold">app‑like performance</span> directly from the browser.</p>
+            <div class="overflow-hidden rounded-2xl border border-gray-100 bg-gray-50">
+              <table class="w-full text-[11px] text-gray-700">
+                <thead class="bg-gray-100 text-gray-600">
+                  <tr>
+                    <th class="text-left px-3 py-2 font-medium">Feature</th>
+                    <th class="text-center px-3 py-2 font-medium">Web</th>
+                    <th class="text-center px-3 py-2 font-medium">QuickWear App</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-t border-gray-100">
+                    <td class="px-3 py-2">2‑hour delivery access</td>
+                    <td class="text-center">✅</td>
+                    <td class="text-center">✅</td>
+                  </tr>
+                  <tr class="border-t border-gray-100 bg-white/60">
+                    <td class="px-3 py-2">Offline order history</td>
+                    <td class="text-center">—</td>
+                    <td class="text-center">✅</td>
+                  </tr>
+                  <tr class="border-t border-gray-100">
+                    <td class="px-3 py-2">Push notifications</td>
+                    <td class="text-center">—</td>
+                    <td class="text-center">✅</td>
+                  </tr>
+                  <tr class="border-t border-gray-100 bg-white/60">
+                    <td class="px-3 py-2">App‑exclusive offers</td>
+                    <td class="text-center">—</td>
+                    <td class="text-center">✅</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-20 h-20 rounded-2xl bg-gray-900 flex items-center justify-center">
+                  <div class="w-16 h-16 bg-white rounded-xl flex flex-col items-center justify-center text-[10px] text-gray-700">
+                    <div class="w-7 h-7 rounded-xl bg-[var(--qw-navy)] text-white flex items-center justify-center font-accent font-extrabold text-xs">QW</div>
+                    <span class="mt-1 font-semibold">QuickWear</span>
+                    <span class="text-[9px] text-gray-400">PWA ready</span>
+                  </div>
+                </div>
+                <div class="space-y-1 text-[11px] text-gray-700">
+                  <p class="font-medium">Scan to install</p>
+                  <p class="text-gray-500">Mock QR — use any QR generator in production.</p>
+                  <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--qw-success)]"></span>
+                    <span>Secure • No app store friction</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 text-[11px]">
+                <button class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-black text-white">
+                  <span class="text-lg"></span>
+                  <span class="text-left leading-tight">
+                    <span class="block text-[9px]">Download on the</span>
+                    <span class="block text-xs font-semibold">App Store</span>
+                  </span>
+                </button>
+                <button class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-gray-900 text-white">
+                  <span class="text-lg">▶</span>
+                  <span class="text-left leading-tight">
+                    <span class="block text-[9px]">Get it on</span>
+                    <span class="block text-xs font-semibold">Google Play</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini dashboard & checkout preview -->
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4 sm:p-5">
+              <p class="text-xs font-medium text-slate-900 mb-2">Your QuickWear hub (mock dashboard)</p>
+              <div class="grid grid-cols-2 gap-3 text-[11px] text-gray-700">
+                <button class="p-3 rounded-xl bg-white border border-gray-100 flex flex-col items-start gap-1">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--qw-navy)] text-white text-[10px]">ID</span>
+                  <span class="font-medium">Order history</span>
+                  <span class="text-[10px] text-gray-500">View, track & reorder instantly.</span>
+                </button>
+                <button class="p-3 rounded-xl bg-white border border-gray-100 flex flex-col items-start gap-1">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--qw-navy)] text-white text-[10px]">♥</span>
+                  <span class="font-medium">Wishlist</span>
+                  <span class="text-[10px] text-gray-500">Save looks for later.</span>
+                </button>
+                <button class="p-3 rounded-xl bg-white border border-gray-100 flex flex-col items-start gap-1">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--qw-navy)] text-white text-[10px]">🏠</span>
+                  <span class="font-medium">Addresses</span>
+                  <span class="text-[10px] text-gray-500">GPS + manual entry.</span>
+                </button>
+                <button class="p-3 rounded-xl bg-white border border-gray-100 flex flex-col items-start gap-1">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--qw-navy)] text-white text-[10px]">⚙</span>
+                  <span class="font-medium">Profile</span>
+                  <span class="text-[10px] text-gray-500">Sizes, styles & preferences.</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="section-checkout" class="rounded-2xl border border-gray-100 bg-gray-50 p-4 sm:p-5">
+              <p class="text-xs font-medium text-slate-900 mb-2">Checkout in 4 lightweight steps</p>
+              <ol class="space-y-2 text-[11px] text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5 w-4 h-4 rounded-full bg-[var(--qw-navy)] text-white flex items-center justify-center text-[9px] font-bold">1</span>
+                  <div>
+                    <p class="font-medium">Cart review (30 seconds)</p>
+                    <p class="text-gray-500">Edit quantities, apply coupons & confirm 2‑hour delivery slots.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5 w-4 h-4 rounded-full bg-[var(--qw-navy)] text-white flex items-center justify-center text-[9px] font-bold">2</span>
+                  <div>
+                    <p class="font-medium">Smart address (20 seconds)</p>
+                    <p class="text-gray-500">Auto‑detect GPS location, select saved homes & offices.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5 w-4 h-4 rounded-full bg-[var(--qw-navy)] text-white flex items-center justify-center text-[9px] font-bold">3</span>
+                  <div>
+                    <p class="font-medium">Optimized slot (15 seconds)</p>
+                    <p class="text-gray-500">Traffic‑aware time suggestions & express upgrades.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5 w-4 h-4 rounded-full bg-[var(--qw-navy)] text-white flex items-center justify-center text-[9px] font-bold">4</span>
+                  <div>
+                    <p class="font-medium">Payment revolution (25 seconds)</p>
+                    <p class="text-gray-500">UPI, cards, COD & QuickWear Wallet in one tap.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post‑purchase: Order tracking -->
+    <section id="section-track" class="bg-gray-50 border-t border-gray-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 flex flex-col lg:flex-row gap-6">
+        <div class="flex-1 space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[var(--qw-navy)] font-semibold">Order tracking (mock)</p>
+          <h2 class="font-display text-xl sm:text-2xl font-semibold text-slate-900">Live journey for order <span class="font-code text-sm bg-black text-white px-1.5 py-0.5 rounded-md align-middle">QW‑BLR‑1203</span></h2>
+          <p class="text-xs sm:text-sm text-gray-600 max-w-md">Demonstrating the post‑purchase timeline, milestones and feedback loop.</p>
+
+          <div class="mt-3 rounded-2xl border border-gray-100 bg-white p-4 sm:p-5 flex flex-col sm:flex-row gap-4">
+            <div class="flex-1 text-[11px] text-gray-700">
+              <ol class="relative border-l-2 border-gray-100 pl-3 space-y-3">
+                <li class="relative">
+                  <span class="absolute -left-3 w-4 h-4 rounded-full bg-[var(--qw-success)] border-2 border-white"></span>
+                  <p class="font-medium">Order confirmed</p>
+                  <p class="text-gray-500">Payment received via UPI. Cart locked for 15 minutes.</p>
+                  <p class="text-[10px] text-gray-400 mt-0.5">7:32 PM</p>
+                </li>
+                <li class="relative">
+                  <span class="absolute -left-3 w-4 h-4 rounded-full bg-[var(--qw-success)] border-2 border-white"></span>
+                  <p class="font-medium">Store is preparing your order</p>
+                  <p class="text-gray-500">Koramangala flagship store packing jeans, shirt & accessories.</p>
+                  <p class="text-[10px] text-gray-400 mt-0.5">7:38 PM</p>
+                </li>
+                <li class="relative">
+                  <span class="absolute -left-3 w-4 h-4 rounded-full bg-[var(--qw-urgency-red-light)] border-2 border-white pulse-red-glow"></span>
+                  <p class="font-medium">Rider on the way</p>
+                  <p class="text-gray-500">Rahul (DL 4C ****) picked up your order. Live GPS enabled.</p>
+                  <p class="text-[10px] text-gray-400 mt-0.5">7:52 PM • ETA <span class="font-semibold" id="track-eta">1h 12m</span></p>
+                </li>
+                <li class="relative opacity-60">
+                  <span class="absolute -left-3 w-4 h-4 rounded-full bg-gray-200 border-2 border-white"></span>
+                  <p class="font-medium">Delivered + photo confirmation</p>
+                  <p class="text-gray-500">You’ll rate both the outfit & delivery experience.</p>
+                </li>
+              </ol>
+            </div>
+            <div class="w-full sm:w-56 flex flex-col gap-3 text-[11px] text-gray-700">
+              <div class="h-28 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-500">
+                Live GPS map placeholder
+              </div>
+              <div class="rounded-xl border border-gray-100 bg-gray-50 p-3 space-y-2">
+                <p class="font-medium">Rate your experience</p>
+                <div class="flex items-center gap-1">
+                  <button class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-[13px]">★</button>
+                  <button class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-[13px]">★</button>
+                  <button class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-[13px]">★</button>
+                  <button class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-[13px]">★</button>
+                  <button class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-[13px]">★</button>
+                </div>
+                <button class="w-full px-3 py-1.5 rounded-full bg-[var(--qw-navy)] text-white text-[11px] font-medium">Write a review (mock)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics & security -->
+        <div class="w-full lg:w-80 space-y-4">
+          <div class="rounded-2xl border border-gray-100 bg-white p-4 sm:p-5 text-[11px] text-gray-700">
+            <p class="font-medium mb-2">Performance & reliability targets</p>
+            <ul class="space-y-1">
+              <li>First Contentful Paint: &lt; 1.2s</li>
+              <li>Largest Contentful Paint: &lt; 2.5s</li>
+              <li>Time to Interactive: &lt; 3.0s</li>
+              <li>Cumulative Layout Shift: &lt; 0.1</li>
+              <li>Mobile speed score: &gt; 85/100</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-gray-100 bg-white p-4 sm:p-5 text-[11px] text-gray-700">
+            <p class="font-medium mb-2">Security architecture (frontend view)</p>
+            <ul class="space-y-1">
+              <li>SSL enforced across all routes</li>
+              <li>PCI‑DSS ready payment components</li>
+              <li>GDPR & Indian data compliance‑first design</li>
+              <li>Token‑based auth & secure cookies (backend)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Quick View Modal -->
+  <div id="quickview-backdrop" class="fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm modal-backdrop-hidden">
+    <div id="quickview-panel" class="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl shadow-xl modal-panel-hidden">
+      <div class="px-5 pt-4 pb-3 border-b border-gray-100 flex items-center justify-between">
+        <p id="qv-title" class="font-display text-sm font-semibold text-slate-900">Product quick view</p>
+        <button id="quickview-close" class="text-gray-400 hover:text-gray-600" aria-label="Close quick view">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+        </button>
+      </div>
+      <div class="px-5 py-4 grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-4 text-xs text-gray-700">
+        <div class="space-y-2">
+          <div id="qv-image" class="w-full aspect-[3/4] rounded-xl bg-gray-100 bg-cover bg-center"></div>
+          <div class="flex items-center justify-between text-[10px] text-gray-500">
+            <span>Swipe for more views</span>
+            <span>Size chart • Fabric care</span>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <p id="qv-name" class="font-medium text-slate-900">Slim Fit Blue Jeans</p>
+          <p id="qv-meta" class="text-[11px] text-gray-500">Men • Jeans • Stretch denim</p>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span id="qv-price" class="font-semibold text-base">₹1,299</span>
+            <span id="qv-mrp" class="text-gray-400 line-through text-[11px]">₹1,599</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-[10px]">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>In stock</span>
+            </span>
+          </div>
+          <div class="space-y-1">
+            <p class="font-medium text-[11px] text-slate-900">Recommended size (mock)</p>
+            <div class="flex items-center gap-1 text-[10px] text-gray-600">
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gray-100 border border-gray-200">Based on last 3 orders</span>
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gray-100 border border-gray-200">Fits like Brand X</span>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <p class="font-medium text-[11px] text-slate-900">Select size</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="px-2 py-1 rounded border border-gray-300 text-[11px]">30</button>
+              <button class="px-2 py-1 rounded border border-gray-900 text-[11px] bg-gray-900 text-white">32</button>
+              <button class="px-2 py-1 rounded border border-gray-300 text-[11px]">34</button>
+              <button class="px-2 py-1 rounded border border-gray-300 text-[11px]">36</button>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <p class="font-medium text-[11px] text-slate-900">Delivery to your area (mock)</p>
+            <p id="qv-delivery" class="text-[11px] text-gray-600">Order in the next 12 mins for delivery between 8:15 – 8:45 PM.</p>
+          </div>
+          <button id="qv-add-to-cart" class="w-full btn-primary text-xs px-3 py-2 rounded-full font-medium mt-2">Add to cart • 2‑hour delivery</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-black text-gray-300 text-[11px] mt-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <p class="font-display text-sm text-white">QuickWear</p>
+        <p class="text-gray-400">MVP concept for India’s first 2‑hour quick‑commerce fashion platform.</p>
+        <p class="text-gray-500">Frontend prototype • React/Next, Node/Express, PostgreSQL, Redis & Elasticsearch on the roadmap.</p>
+      </div>
+      <div class="space-y-1 text-right">
+        <p class="text-gray-400">Target KPIs: <span class="text-gray-200 font-semibold">4.2% conversion • ₹1,350 AOV • 48% 90‑day repeat</span></p>
+        <p class="text-gray-500">This demo focuses on UX architecture, micro‑interactions & quick‑commerce storytelling.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Utility: smooth scroll
+      function smoothScrollTo(elementId) {
+        var el = document.getElementById(elementId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // Onboarding modal logic
+      var onboardingBackdrop = document.getElementById('onboarding-backdrop');
+      var onboardingPanel = document.getElementById('onboarding-panel');
+      var onboardingClose = document.getElementById('onboarding-close');
+      var onboardingNext = document.getElementById('onboarding-next');
+      var onboardingBack = document.getElementById('onboarding-back');
+      var onboardingStart = document.getElementById('onboarding-start');
+      var detectLocationBtn = document.getElementById('btn-detect-location');
+      var detectLocationLabel = document.getElementById('detect-location-label');
+      var obLocationInput = document.getElementById('ob-location-input');
+      var navLocationLabel = document.getElementById('nav-location-label');
+      var heroLocationInput = document.getElementById('hero-location-input');
+      var obSteps = [
+        document.getElementById('ob-step-1'),
+        document.getElementById('ob-step-2'),
+        document.getElementById('ob-step-3'),
+      ];
+      var obSlides = [
+        document.getElementById('ob-slide-1'),
+        document.getElementById('ob-slide-2'),
+        document.getElementById('ob-slide-3'),
+      ];
+      var obIndex = 0;
+
+      function openOnboarding(initial) {
+        onboardingBackdrop.classList.remove('modal-backdrop-hidden');
+        onboardingBackdrop.classList.add('modal-backdrop-visible');
+        setTimeout(function () {
+          onboardingPanel.classList.remove('modal-panel-hidden');
+          onboardingPanel.classList.add('modal-panel-visible');
+        }, 10);
+        if (initial) {
+          obIndex = 0;
+          updateOnboardingStep();
+        }
+      }
+
+      function closeOnboarding() {
+        onboardingPanel.classList.remove('modal-panel-visible');
+        onboardingPanel.classList.add('modal-panel-hidden');
+        onboardingBackdrop.classList.remove('modal-backdrop-visible');
+        onboardingBackdrop.classList.add('modal-backdrop-hidden');
+      }
+
+      function updateOnboardingStep() {
+        obSlides.forEach(function (slide, i) {
+          slide.classList.toggle('hidden', i !== obIndex);
+        });
+        obSteps.forEach(function (step, i) {
+          if (i === obIndex) {
+            step.classList.add('bg-[var(--qw-navy)]', 'text-white');
+            step.classList.remove('bg-gray-100', 'text-gray-500');
+          } else {
+            step.classList.remove('bg-[var(--qw-navy)]', 'text-white');
+            step.classList.add('bg-gray-100', 'text-gray-500');
+          }
+        });
+        onboardingBack.classList.toggle('hidden', obIndex === 0);
+        onboardingNext.classList.toggle('hidden', obIndex === obSlides.length - 1);
+        onboardingStart.classList.toggle('hidden', obIndex !== obSlides.length - 1);
+      }
+
+      onboardingNext.addEventListener('click', function () {
+        if (obIndex < obSlides.length - 1) {
+          obIndex++;
+          updateOnboardingStep();
+        }
+      });
+
+      onboardingBack.addEventListener('click', function () {
+        if (obIndex > 0) {
+          obIndex--;
+          updateOnboardingStep();
+        }
+      });
+
+      onboardingClose.addEventListener('click', closeOnboarding);
+      onboardingStart.addEventListener('click', closeOnboarding);
+
+      onboardingBackdrop.addEventListener('click', function (e) {
+        if (e.target === onboardingBackdrop) {
+          closeOnboarding();
+        }
+      });
+
+      // Show onboarding on first visit (simple session flag)
+      if (!sessionStorage.getItem('qw_onboarded')) {
+        openOnboarding(true);
+        sessionStorage.setItem('qw_onboarded', '1');
+      }
+
+      document.getElementById('btn-open-location').addEventListener('click', function () {
+        openOnboarding(false);
+      });
+
+      // Simulated GPS detection
+      detectLocationBtn.addEventListener('click', function () {
+        detectLocationBtn.disabled = true;
+        detectLocationLabel.textContent = 'Detecting your location…';
+        setTimeout(function () {
+          var mockLocation = 'Indiranagar, Bengaluru';
+          obLocationInput.value = mockLocation;
+          heroLocationInput.value = mockLocation;
+          navLocationLabel.textContent = mockLocation;
+          detectLocationLabel.textContent = 'Location set to ' + mockLocation;
+          showToast('Location updated', 'We are showing live 2‑hour inventory for ' + mockLocation + '.');
+          detectLocationBtn.disabled = false;
+        }, 1200);
+      });
+
+      // Hero location suggestions
+      var heroLocationSuggestions = document.getElementById('hero-location-suggestions');
+      heroLocationInput.addEventListener('focus', function () {
+        heroLocationSuggestions.classList.remove('hidden');
+      });
+      heroLocationInput.addEventListener('blur', function () {
+        setTimeout(function () {
+          heroLocationSuggestions.classList.add('hidden');
+        }, 150);
+      });
+      heroLocationSuggestions.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var text = btn.querySelector('span');
+        if (text) {
+          heroLocationInput.value = text.textContent.trim();
+          obLocationInput.value = text.textContent.trim();
+          navLocationLabel.textContent = text.textContent.trim();
+        }
+      });
+
+      // Hero Check 2‑hour Delivery CTA
+      var heroDeliveryMessage = document.getElementById('hero-delivery-message');
+      document.getElementById('btn-check-delivery').addEventListener('click', function () {
+        var location = heroLocationInput.value.trim();
+        if (!location) {
+          heroLocationInput.classList.add('border-red-400');
+          heroLocationInput.classList.add('animate-shake');
+          setTimeout(function () {
+            heroLocationInput.classList.remove('animate-shake');
+          }, 450);
+          heroDeliveryMessage.textContent = 'Add your area or pincode to see 2‑hour slots near you.';
+          heroDeliveryMessage.classList.remove('hidden');
+          heroDeliveryMessage.classList.remove('text-emerald-200');
+          heroDeliveryMessage.classList.add('text-red-200');
+          return;
+        }
+        heroLocationInput.classList.remove('border-red-400');
+        heroDeliveryMessage.classList.remove('hidden');
+        heroDeliveryMessage.classList.remove('text-red-200');
+        heroDeliveryMessage.classList.add('text-emerald-200');
+        heroDeliveryMessage.textContent = 'Great news! 2‑hour delivery is available for ' + location + ' (mock data).';
+        smoothScrollTo('section-categories');
+      });
+
+      // Scroll helpers
+      document.getElementById('btn-scroll-live').addEventListener('click', function () {
+        smoothScrollTo('section-live');
+      });
+      document.getElementById('btn-scroll-app').addEventListener('click', function () {
+        smoothScrollTo('section-app');
+      });
+      document.getElementById('btn-open-cart-flow').addEventListener('click', function () {
+        smoothScrollTo('section-checkout');
+      });
+      document.getElementById('nav-home').addEventListener('click', function () {
+        smoothScrollTo('section-home');
+      });
+
+      // Live orders counter (mock)
+      var liveCountEls = [
+        document.getElementById('live-orders-count'),
+        document.getElementById('strip-live-orders'),
+      ];
+      var baseCount = 32;
+      setInterval(function () {
+        baseCount += Math.random() > 0.6 ? 1 : 0;
+        liveCountEls.forEach(function (el) { el.textContent = baseCount; });
+      }, 4000);
+
+      // Hero countdown timer (2 hours mock)
+      var timerMm = document.getElementById('timer-mm');
+      var timerSs = document.getElementById('timer-ss');
+      var remainingSeconds = 119 * 60 + 45;
+      setInterval(function () {
+        remainingSeconds = Math.max(remainingSeconds - 1, 0);
+        var mm = Math.floor(remainingSeconds / 60);
+        var ss = remainingSeconds % 60;
+        timerMm.textContent = mm.toString();
+        timerSs.textContent = ss.toString().padStart(2, '0');
+      }, 1000);
+
+      // Testimonials carousel
+      var testimonials = [
+        {
+          text: '\"Got my wedding sangeet outfit in 90 minutes. No traffic, no trial rooms.\"',
+          meta: 'Ananya • Bengaluru • Wedding emergency',
+        },
+        {
+          text: '\"QuickWear saved my Monday meeting. Fresh shirt and blazer in under an hour.\"',
+          meta: 'Rohit • Mumbai • Office rush',
+        },
+        {
+          text: '\"Kid spilled juice 40 mins before school. New uniform delivered before the bell.\"',
+          meta: 'Shreya • Hyderabad • Kids emergency',
+        },
+      ];
+      var testimonialIndex = 0;
+      var testimonialText = document.getElementById('testimonial-text');
+      var testimonialMeta = document.getElementById('testimonial-meta');
+      function setTestimonial(i) {
+        var t = testimonials[i];
+        testimonialText.textContent = t.text;
+        testimonialMeta.textContent = t.meta;
+      }
+      document.getElementById('testimonial-prev').addEventListener('click', function () {
+        testimonialIndex = (testimonialIndex - 1 + testimonials.length) % testimonials.length;
+        setTestimonial(testimonialIndex);
+      });
+      document.getElementById('testimonial-next').addEventListener('click', function () {
+        testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+        setTestimonial(testimonialIndex);
+      });
+      setInterval(function () {
+        testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+        setTestimonial(testimonialIndex);
+      }, 9000);
+
+      // Search suggestions & validation
+      var searchForm = document.getElementById('search-form');
+      var searchInput = document.getElementById('search-input');
+      var searchSuggestions = document.getElementById('search-suggestions');
+      searchInput.addEventListener('focus', function () {
+        searchSuggestions.classList.remove('hidden');
+      });
+      searchInput.addEventListener('blur', function () {
+        setTimeout(function () {
+          searchSuggestions.classList.add('hidden');
+        }, 150);
+      });
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = searchInput.value.trim();
+        if (!q) {
+          searchInput.classList.add('animate-shake');
+          searchForm.classList.add('border-red-400');
+          setTimeout(function () {
+            searchInput.classList.remove('animate-shake');
+            searchForm.classList.remove('border-red-400');
+          }, 450);
+          showToast('Try a fashion query', 'e.g. \"blue jeans for party\" or \"black kurta set\".');
+          return;
+        }
+        showToast('Search (mock)', 'Showing results for \"' + q + '\" with 25+ filters.');
+        smoothScrollTo('section-categories');
+      });
+
+      document.getElementById('btn-voice-search').addEventListener('click', function () {
+        showToast('Voice search (mock)', 'Multi‑language \"Hey QuickWear\" support planned.');
+      });
+      document.getElementById('btn-visual-search').addEventListener('click', function () {
+        showToast('Visual search (mock)', 'Upload a photo or screenshot to find similar looks.');
+      });
+
+      searchSuggestions.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var span = btn.querySelector('span');
+        if (span) {
+          searchInput.value = span.textContent.trim();
+          showToast('Search (mock)', 'Showing results for \"' + searchInput.value + '\".');
+        }
+      });
+
+      // Cart preview hover
+      var cartBtn = document.getElementById('btn-cart');
+      var cartPreview = document.getElementById('cart-preview');
+      cartBtn.addEventListener('mouseenter', function () {
+        cartPreview.classList.remove('hidden');
+      });
+      cartBtn.addEventListener('mouseleave', function () {
+        setTimeout(function () {
+          if (!cartPreview.matches(':hover')) {
+            cartPreview.classList.add('hidden');
+          }
+        }, 100);
+      });
+      cartPreview.addEventListener('mouseleave', function () {
+        cartPreview.classList.add('hidden');
+      });
+
+      // Add to cart micro‑interaction
+      var cartCount = document.getElementById('cart-count');
+      function showToast(title, body) {
+        var toast = document.getElementById('toast');
+        var toastTitle = document.getElementById('toast-title');
+        var toastBody = document.getElementById('toast-body');
+        toastTitle.textContent = title;
+        toastBody.textContent = body;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(showToast._timeout);
+        showToast._timeout = setTimeout(function () {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2500);
+      }
+
+      document.querySelectorAll('.add-to-cart').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var n = parseInt(cartCount.textContent || '0', 10) + 1;
+          cartCount.textContent = n;
+          btn.classList.add('animate-bounce-short');
+          setTimeout(function () { btn.classList.remove('animate-bounce-short'); }, 500);
+          var name = btn.getAttribute('data-product-name') || 'Item';
+          showToast('Added to cart', name + ' is now in your QuickWear cart (mock).');
+        });
+      });
+
+      // Category pills (simple text switch for highlight)
+      var categoryHighlightLabel = document.getElementById('category-highlight-label');
+      var categoryHighlightTitle = document.getElementById('category-highlight-title');
+      var categoryHighlightDesc = document.getElementById('category-highlight-desc');
+      var categoryHighlightList = document.getElementById('category-highlight-list');
+
+      var categoryContent = {
+        men: {
+          label: 'Men • Tonight\'s essentials',
+          title: 'Last‑minute jeans & shirts',
+          desc: 'Office, date nights & house parties — delivered before your Uber arrives.',
+          bullets: [
+            'Slim & relaxed fit jeans (sizes 28‑40)',
+            'Non‑iron shirts & breathable tees',
+            '2‑hour delivery promise in pilot areas',
+          ],
+        },
+        women: {
+          label: 'Women • Trending looks',
+          title: 'Party‑ready dresses & tops',
+          desc: 'Bodycon dresses, satin tops & co‑ords for every last‑minute plan.',
+          bullets: [
+            'Occasion filters: date, wedding, office',
+            'Inclusive size range XS–XXL',
+            'Try‑on friendly return policy',
+          ],
+        },
+        kids: {
+          label: 'Kids • 3–12 years',
+          title: 'School, play & festive fits',
+          desc: 'Uniforms, festive wear & comfy basics for quick kid emergencies.',
+          bullets: [
+            'Age‑based sizing for 3–12 yrs',
+            'Pre‑approved school uniform partners',
+            'Spill & growth‑spurt ready options',
+          ],
+        },
+        emergency: {
+          label: 'Emergency • Wedding • Interview • Party',
+          title: '2‑hour emergency wardrobe',
+          desc: 'Curated looks for \"I need it now\" moments — from sherwanis to power suits.',
+          bullets: [
+            'Wedding, interview & party presets',
+            'Complete‑the‑look bundles',
+            'Stylist‑approved combinations',
+          ],
+        },
+      };
+
+      document.querySelectorAll('.category-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var selected = pill.getAttribute('data-category');
+          document.querySelectorAll('.category-pill').forEach(function (p) {
+            p.classList.remove('bg-[var(--qw-navy)]', 'text-white');
+            p.classList.add('bg-white', 'text-gray-700');
+          });
+          pill.classList.add('bg-[var(--qw-navy)]', 'text-white');
+          var content = categoryContent[selected];
+          if (content) {
+            categoryHighlightLabel.textContent = content.label;
+            categoryHighlightTitle.textContent = content.title;
+            categoryHighlightDesc.textContent = content.desc;
+            categoryHighlightList.innerHTML = '';
+            content.bullets.forEach(function (b) {
+              var li = document.createElement('li');
+              li.textContent = b;
+              categoryHighlightList.appendChild(li);
+            });
+          }
+        });
+      });
+
+      // Skeleton loader -> show product grid
+      setTimeout(function () {
+        var skeletons = document.getElementById('product-skeletons');
+        var grid = document.getElementById('product-grid');
+        skeletons.classList.add('hidden');
+        grid.classList.remove('hidden');
+      }, 1200);
+
+      // Quick view modal
+      var quickviewBackdrop = document.getElementById('quickview-backdrop');
+      var quickviewPanel = document.getElementById('quickview-panel');
+      var quickviewClose = document.getElementById('quickview-close');
+      var qvTitle = document.getElementById('qv-title');
+      var qvImage = document.getElementById('qv-image');
+      var qvName = document.getElementById('qv-name');
+      var qvMeta = document.getElementById('qv-meta');
+      var qvPrice = document.getElementById('qv-price');
+      var qvMrp = document.getElementById('qv-mrp');
+      var qvDelivery = document.getElementById('qv-delivery');
+      var qvAddToCart = document.getElementById('qv-add-to-cart');
+
+      var productData = {
+        'QW-M-001': {
+          name: 'Slim Fit Blue Jeans',
+          meta: 'Men • Jeans • Stretch denim',
+          price: '₹1,299',
+          mrp: '₹1,599',
+          img: 'https://images.pexels.com/photos/6347533/pexels-photo-6347533.jpeg?auto=compress&cs=tinysrgb&w=400',
+          delivery: 'Order in the next 12 mins for delivery between 8:15 – 8:45 PM.',
+        },
+        'QW-W-101': {
+          name: 'Black Bodycon Dress',
+          meta: 'Women • Dresses • Party',
+          price: '₹1,899',
+          mrp: '₹2,299',
+          img: 'https://images.pexels.com/photos/6311657/pexels-photo-6311657.jpeg?auto=compress&cs=tinysrgb&w=400',
+          delivery: 'Guaranteed 2‑hour slot available for your area (mock).',
+        },
+        'QW-K-210': {
+          name: 'Boys’ White Shirt + Navy Trousers Set',
+          meta: 'Kids • 6–12 yrs • School & events',
+          price: '₹1,099',
+          mrp: '',
+          img: 'https://images.pexels.com/photos/3661556/pexels-photo-3661556.jpeg?auto=compress&cs=tinysrgb&w=400',
+          delivery: 'Order now to get it before school tomorrow morning (mock).',
+        },
+      };
+
+      function openQuickView(id) {
+        var p = productData[id];
+        if (!p) return;
+        qvTitle.textContent = 'Quick view • ' + p.name;
+        qvName.textContent = p.name;
+        qvMeta.textContent = p.meta;
+        qvPrice.textContent = p.price;
+        qvMrp.textContent = p.mrp || '';
+        qvMrp.classList.toggle('hidden', !p.mrp);
+        qvDelivery.textContent = p.delivery;
+        qvImage.style.backgroundImage = 'url(' + p.img + ')';
+        qvAddToCart.setAttribute('data-product-name', p.name);
+        quickviewBackdrop.classList.remove('modal-backdrop-hidden');
+        quickviewBackdrop.classList.add('modal-backdrop-visible');
+        setTimeout(function () {
+          quickviewPanel.classList.remove('modal-panel-hidden');
+          quickviewPanel.classList.add('modal-panel-visible');
+        }, 10);
+      }
+
+      function closeQuickView() {
+        quickviewPanel.classList.remove('modal-panel-visible');
+        quickviewPanel.classList.add('modal-panel-hidden');
+        quickviewBackdrop.classList.remove('modal-backdrop-visible');
+        quickviewBackdrop.classList.add('modal-backdrop-hidden');
+      }
+
+      document.querySelectorAll('.quick-view').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-product-id');
+          openQuickView(id);
+        });
+      });
+
+      document.querySelectorAll('.product-card .hover-zoom').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var id = card.getAttribute('data-product-id');
+          openQuickView(id);
+        });
+      });
+
+      quickviewClose.addEventListener('click', closeQuickView);
+      quickviewBackdrop.addEventListener('click', function (e) {
+        if (e.target === quickviewBackdrop) closeQuickView();
+      });
+
+      qvAddToCart.addEventListener('click', function () {
+        var name = qvAddToCart.getAttribute('data-product-name') || 'Item';
+        var n = parseInt(cartCount.textContent || '0', 10) + 1;
+        cartCount.textContent = n;
+        qvAddToCart.classList.add('animate-bounce-short');
+        setTimeout(function () { qvAddToCart.classList.remove('animate-bounce-short'); }, 500);
+        showToast('Added to cart', name + ' is now in your QuickWear cart (mock).');
+      });
+
+      // Simple intersection observer for fade‑up cards
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-up-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.fade-up-enter').forEach(function (el) {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
